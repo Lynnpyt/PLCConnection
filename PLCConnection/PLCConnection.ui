@@ -1,0 +1,1641 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PLCConnectionClass</class>
+ <widget class="QMainWindow" name="PLCConnectionClass">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1200</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1200</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>PLCConnection</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <property name="minimumSize">
+    <size>
+     <width>1200</width>
+     <height>675</height>
+    </size>
+   </property>
+   <property name="maximumSize">
+    <size>
+     <width>1200</width>
+     <height>675</height>
+    </size>
+   </property>
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>1200</width>
+      <height>675</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>1200</width>
+      <height>675</height>
+     </size>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>1200</width>
+      <height>675</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 15pt &quot;微软雅黑&quot;;</string>
+    </property>
+    <property name="currentIndex">
+     <number>5</number>
+    </property>
+    <widget class="QWidget" name="tabAuto">
+     <property name="inputMethodHints">
+      <set>Qt::ImhNone</set>
+     </property>
+     <attribute name="title">
+      <string>Tab 1</string>
+     </attribute>
+     <widget class="QSplitter" name="splitter">
+      <property name="geometry">
+       <rect>
+        <x>1010</x>
+        <y>40</y>
+        <width>151</width>
+        <height>521</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <widget class="QPushButton" name="bntRun">
+       <property name="styleSheet">
+        <string notr="true">ground_color:rgb(0, 170, 0);</string>
+       </property>
+       <property name="text">
+        <string>启动</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnStop">
+       <property name="text">
+        <string>停止</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnClear">
+       <property name="text">
+        <string>清零</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnScram">
+       <property name="text">
+        <string>急停</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>61</x>
+        <y>-1</y>
+        <width>381</width>
+        <height>591</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>OK</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="edtOkCount"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>不良品1</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="edtNG1Count"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_3">
+         <property name="text">
+          <string>不良品2</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="edtNG2Count"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_4">
+         <property name="text">
+          <string>不良品3</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="edtNG3Count"/>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_9">
+         <property name="text">
+          <string>待检</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="edtOtherCount"/>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_10">
+         <property name="text">
+          <string>总数</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QLineEdit" name="edtTotalCount"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>465</x>
+        <y>-2</y>
+        <width>491</width>
+        <height>591</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_21">
+         <property name="text">
+          <string>ok数量设定</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1" colspan="2">
+        <widget class="QLineEdit" name="edtSetOKCount"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_25">
+         <property name="text">
+          <string>良率</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1" colspan="2">
+        <widget class="QLineEdit" name="edtOKRate"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_23">
+         <property name="text">
+          <string>计数</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1" colspan="2">
+        <widget class="QLineEdit" name="edtCurrentCount"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_24">
+         <property name="text">
+          <string>UPH</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1" colspan="2">
+        <widget class="QLineEdit" name="edtUPT"/>
+       </item>
+       <item row="4" column="0" colspan="2">
+        <widget class="QLabel" name="label_12">
+         <property name="text">
+          <string>连续NG个数</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="2">
+        <widget class="QLineEdit" name="edtContinousNG"/>
+       </item>
+       <item row="5" column="0" colspan="2">
+        <widget class="QLabel" name="label_11">
+         <property name="text">
+          <string>缺料报警时间</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="2">
+        <widget class="QLineEdit" name="edtIdleERRTime"/>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabManu">
+     <attribute name="title">
+      <string>Tab 2</string>
+     </attribute>
+     <widget class="QPushButton" name="btnBurstMode">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>30</y>
+        <width>271</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>连续拍照</string>
+      </property>
+     </widget>
+     <widget class="QSplitter" name="splitter_3">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>100</y>
+        <width>211</width>
+        <height>291</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <widget class="QPushButton" name="btnTarget6">
+       <property name="text">
+        <string>线程6拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget7">
+       <property name="text">
+        <string>线程7拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget8">
+       <property name="text">
+        <string>线程8拍照</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QSplitter" name="splitter_2">
+      <property name="geometry">
+       <rect>
+        <x>70</x>
+        <y>100</y>
+        <width>221</width>
+        <height>491</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <widget class="QPushButton" name="btnTarget1">
+       <property name="text">
+        <string>线程1拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget2">
+       <property name="text">
+        <string>线程2拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget3">
+       <property name="text">
+        <string>线程3拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget4">
+       <property name="text">
+        <string>线程4拍照</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btnTarget5">
+       <property name="text">
+        <string>线程5拍照</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>590</x>
+        <y>100</y>
+        <width>501</width>
+        <height>481</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalLayout">
+       <item>
+        <widget class="QSplitter" name="splitter_4">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <widget class="QPushButton" name="btnValve1">
+          <property name="text">
+           <string>吹气1</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnValve2">
+          <property name="text">
+           <string>吹气2</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnValve3">
+          <property name="text">
+           <string>吹气3</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnValve4">
+          <property name="text">
+           <string>吹气4</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnBeltManu">
+          <property name="text">
+           <string>皮带手动</string>
+          </property>
+         </widget>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSplitter" name="splitter_5">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <widget class="QPushButton" name="btnFeederEnable">
+          <property name="text">
+           <string>振盘使能</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnGlassManu">
+          <property name="text">
+           <string>玻璃盘手动</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnSVON">
+          <property name="text">
+           <string>伺服ON</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnAutoValveEnable">
+          <property name="text">
+           <string>自动吹气使能</string>
+          </property>
+         </widget>
+         <widget class="QPushButton" name="btnLight">
+          <property name="text">
+           <string>照明</string>
+          </property>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabDataSet">
+     <attribute name="title">
+      <string>页</string>
+     </attribute>
+     <widget class="QLabel" name="label_27">
+      <property name="geometry">
+       <rect>
+        <x>50</x>
+        <y>50</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>工位数设定</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edtSetStationNum">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>50</y>
+        <width>114</width>
+        <height>38</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edtCurStationNum">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>100</y>
+        <width>114</width>
+        <height>38</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_28">
+      <property name="geometry">
+       <rect>
+        <x>50</x>
+        <y>100</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>当前工位数</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_29">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>100</y>
+        <width>151</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>排料工位设定</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edtValveStillON">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>100</y>
+        <width>114</width>
+        <height>38</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="edtPositionCompensition">
+      <property name="geometry">
+       <rect>
+        <x>530</x>
+        <y>50</y>
+        <width>114</width>
+        <height>38</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_30">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>50</y>
+        <width>151</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>感应位置微调</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_2">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition2"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget2_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget2_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget2_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget2_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_3">
+      <property name="geometry">
+       <rect>
+        <x>540</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition3"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget3_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget3_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget3_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget3_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_4">
+      <property name="geometry">
+       <rect>
+        <x>650</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition4"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget4_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget4_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget4_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget4_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_5">
+      <property name="geometry">
+       <rect>
+        <x>760</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition5"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget5_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget5_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget5_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget5_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_6">
+      <property name="geometry">
+       <rect>
+        <x>860</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_7">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition6"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget6_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget6_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget6_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget6_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_7">
+      <property name="geometry">
+       <rect>
+        <x>970</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_8">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition7"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget7_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget7_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget7_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget7_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_8">
+      <property name="geometry">
+       <rect>
+        <x>1080</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_10">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition8"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget1_OkPos_2"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget8_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget8_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget8_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget_9">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>300</y>
+        <width>91</width>
+        <height>291</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_13">
+       <item>
+        <widget class="QLineEdit" name="edtSetValve1_Time"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtSetValve2_Time"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtSetValve3_Time"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtSetValve4_Time"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QPushButton" name="btnSaveData">
+      <property name="geometry">
+       <rect>
+        <x>690</x>
+        <y>50</y>
+        <width>131</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>参数保存</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnSetPositionEnable">
+      <property name="geometry">
+       <rect>
+        <x>960</x>
+        <y>50</y>
+        <width>131</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>位置调试</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>310</x>
+        <y>230</y>
+        <width>91</width>
+        <height>361</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QLineEdit" name="edtTargetPosition1"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget1_OkPos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget1_NG1Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget1_NG2Pos"/>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="edtTraget1_NG3Pos"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QSplitter" name="splitter_6">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>170</y>
+        <width>1021</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QLabel" name="label_31">
+       <property name="text">
+        <string>吹气时间</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_14">
+       <property name="text">
+        <string>线程1</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_15">
+       <property name="text">
+        <string>线程2</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_16">
+       <property name="text">
+        <string>线程3</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_17">
+       <property name="text">
+        <string>线程4</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_18">
+       <property name="text">
+        <string>线程5</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_19">
+       <property name="text">
+        <string>线程6</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_20">
+       <property name="text">
+        <string>线程7</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_22">
+       <property name="text">
+        <string>线程8</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QSplitter" name="splitter_8">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>230</y>
+        <width>131</width>
+        <height>351</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <widget class="QLabel" name="label_6">
+       <property name="text">
+        <string>拍照位置-&gt;</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_7">
+       <property name="text">
+        <string>吹     气1-&gt;</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_8">
+       <property name="text">
+        <string>吹     气2-&gt;</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_13">
+       <property name="text">
+        <string>吹     气3-&gt;</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_26">
+       <property name="text">
+        <string>吹     气4-&gt;</string>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabLineCount">
+     <attribute name="title">
+      <string>页</string>
+     </attribute>
+     <widget class="QTableWidget" name="tableWidget">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1200</width>
+        <height>750</height>
+       </rect>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>1200</width>
+        <height>700</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <attribute name="horizontalHeaderMinimumSectionSize">
+       <number>90</number>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>224</number>
+      </attribute>
+      <attribute name="horizontalHeaderHighlightSections">
+       <bool>true</bool>
+      </attribute>
+      <attribute name="verticalHeaderDefaultSectionSize">
+       <number>74</number>
+      </attribute>
+      <row>
+       <property name="text">
+        <string>工位1</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位2</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位3</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位4</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位5</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位6</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位7</string>
+       </property>
+      </row>
+      <row>
+       <property name="text">
+        <string>工位8</string>
+       </property>
+      </row>
+      <column>
+       <property name="text">
+        <string>检测项</string>
+       </property>
+       <property name="font">
+        <font>
+         <underline>true</underline>
+        </font>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>检测项</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>总数</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>良品数</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>不良品数</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>良率</string>
+       </property>
+      </column>
+      <item row="0" column="0">
+       <property name="text">
+        <string/>
+       </property>
+       <property name="font">
+        <font>
+         <underline>false</underline>
+        </font>
+       </property>
+       <property name="textAlignment">
+        <set>AlignCenter</set>
+       </property>
+      </item>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabAdvcPara">
+     <attribute name="title">
+      <string>页</string>
+     </attribute>
+     <widget class="QPushButton" name="btnSVAlarmEnable">
+      <property name="geometry">
+       <rect>
+        <x>810</x>
+        <y>460</y>
+        <width>221</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>伺服报警使能</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="bntDataSetIn">
+      <property name="geometry">
+       <rect>
+        <x>810</x>
+        <y>550</y>
+        <width>221</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>数据写入</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>60</x>
+        <y>40</y>
+        <width>541</width>
+        <height>581</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_5">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_5">
+         <property name="text">
+          <string>转盘启动速度</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="edtCurStratPulse"/>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLineEdit" name="edtSetStratPulse"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_32">
+         <property name="text">
+          <string>转盘运行速度</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="edtCurRuntPulse"/>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLineEdit" name="edtCurSettPulse"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_33">
+         <property name="text">
+          <string>皮带运行速度</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="edtCurBeltRunPulse"/>
+       </item>
+       <item row="2" column="2">
+        <widget class="QLineEdit" name="edtSetBeltRunPulse"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_34">
+         <property name="text">
+          <string>来料感应限制</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="edtCurSensorLimit"/>
+       </item>
+       <item row="3" column="2">
+        <widget class="QLineEdit" name="edtSetSensorLimit"/>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_69">
+         <property name="text">
+          <string>转盘停止延时</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="edtCurStopTime"/>
+       </item>
+       <item row="4" column="2">
+        <widget class="QLineEdit" name="edtSetStopTime"/>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_70">
+         <property name="text">
+          <string>皮带停止延时</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QLineEdit" name="edtCurBeltStopTime"/>
+       </item>
+       <item row="5" column="2">
+        <widget class="QLineEdit" name="edtSetBeltStopTime"/>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="label_71">
+         <property name="text">
+          <string>最后位置设定</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QLineEdit" name="edtCurFinalPosition"/>
+       </item>
+       <item row="6" column="2">
+        <widget class="QLineEdit" name="edtSetFinalPosition"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QSplitter" name="splitter_15">
+      <property name="geometry">
+       <rect>
+        <x>240</x>
+        <y>20</y>
+        <width>341</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <widget class="QLabel" name="label_72">
+       <property name="text">
+        <string>当前值</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+      <widget class="QLabel" name="label_73">
+       <property name="text">
+        <string>输入值</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>680</x>
+        <y>40</y>
+        <width>421</width>
+        <height>371</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_6">
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="edtDisplayPulse"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_77">
+         <property name="text">
+          <string>每分钟速度</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_75">
+         <property name="text">
+          <string>一圈脉冲数</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="edtDisplayUPH"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_76">
+         <property name="text">
+          <string>来料感应计数</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="edtDisplaySensorCount"/>
+       </item>
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_74">
+         <property name="text">
+          <string>脉冲反馈值</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="edtDisplayRoundPulse"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QLabel" name="label_80">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>20</y>
+        <width>341</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>显示值</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabIOMonitor">
+     <attribute name="title">
+      <string>页</string>
+     </attribute>
+     <widget class="QLabel" name="label_78">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>20</y>
+        <width>161</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>KV5000输入</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_79">
+      <property name="geometry">
+       <rect>
+        <x>430</x>
+        <y>20</y>
+        <width>161</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>KV5000输出</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_81">
+      <property name="geometry">
+       <rect>
+        <x>810</x>
+        <y>20</y>
+        <width>191</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>KV-C32TA输出</string>
+      </property>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>70</y>
+        <width>388</width>
+        <height>531</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_8">
+       <property name="horizontalSpacing">
+        <number>10</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>30</number>
+       </property>
+       <item row="0" column="0">
+        <widget class="QRadioButton" name="rdR0">
+         <property name="text">
+          <string>R00:来料感应</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QRadioButton" name="rdR8">
+         <property name="text">
+          <string>R08:停止</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QRadioButton" name="rdR1">
+         <property name="text">
+          <string>R01:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QRadioButton" name="rdR9">
+         <property name="text">
+          <string>R09:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QRadioButton" name="rdR2">
+         <property name="text">
+          <string>R02:伺服报警</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QRadioButton" name="rdR10">
+         <property name="text">
+          <string>R10:编码器A相</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QRadioButton" name="rdR3">
+         <property name="text">
+          <string>R03:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QRadioButton" name="rdR11">
+         <property name="text">
+          <string>R11:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QRadioButton" name="rdR4">
+         <property name="text">
+          <string>R04:启动</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QRadioButton" name="rdR12">
+         <property name="text">
+          <string>R12:编码器B相</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QRadioButton" name="rdR5">
+         <property name="text">
+          <string>R05:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QRadioButton" name="rdR13">
+         <property name="text">
+          <string>R13:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QRadioButton" name="rdR6">
+         <property name="text">
+          <string>R06:急停</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QRadioButton" name="rdR14">
+         <property name="text">
+          <string>R14:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QRadioButton" name="rdR7">
+         <property name="text">
+          <string>R07:空</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QRadioButton" name="rdR15">
+         <property name="text">
+          <string>R15:空</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>400</x>
+        <y>70</y>
+        <width>797</width>
+        <height>531</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_7">
+       <property name="horizontalSpacing">
+        <number>20</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>30</number>
+       </property>
+       <item row="0" column="0">
+        <widget class="QRadioButton" name="rdR500">
+         <property name="text">
+          <string>R500:伺服脉冲</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QRadioButton" name="rdR32000">
+         <property name="text">
+          <string>R32000:绿灯</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QRadioButton" name="rdR32008">
+         <property name="text">
+          <string>R32008：吹气3</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QRadioButton" name="rdR501">
+         <property name="text">
+          <string>R501:伺服方向</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QRadioButton" name="rdR32001">
+         <property name="text">
+          <string>R32001：黄灯</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QRadioButton" name="rdR32009">
+         <property name="text">
+          <string>R32009：吹气4</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QRadioButton" name="rdR502">
+         <property name="text">
+          <string>R502:皮带脉冲</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QRadioButton" name="rdR32002">
+         <property name="text">
+          <string>R32002：红灯+蜂鸣器</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QRadioButton" name="rdR32010">
+         <property name="text">
+          <string>R32010：SV报警清除</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QRadioButton" name="rdR503">
+         <property name="text">
+          <string>R503:皮带方向</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QRadioButton" name="rdR32003">
+         <property name="text">
+          <string>R32003：照明灯</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="2">
+        <widget class="QRadioButton" name="rdR32011">
+         <property name="text">
+          <string>R32011：预留</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QRadioButton" name="rdR504">
+         <property name="text">
+          <string>R504:拍照一</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QRadioButton" name="rdR32004">
+         <property name="text">
+          <string>R32004：振动盘电源</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="2">
+        <widget class="QRadioButton" name="rdR32012">
+         <property name="text">
+          <string>R32012：预留</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QRadioButton" name="rdR505">
+         <property name="text">
+          <string>R505:拍照二</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QRadioButton" name="rdR32005">
+         <property name="text">
+          <string>R32005：伺服使能</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="2">
+        <widget class="QRadioButton" name="rdR32013">
+         <property name="text">
+          <string>R32013：预留</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QRadioButton" name="rdR506">
+         <property name="text">
+          <string>R506:拍照三</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QRadioButton" name="rdR32006">
+         <property name="text">
+          <string>R32006：吹气1</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="2">
+        <widget class="QRadioButton" name="rdR32014">
+         <property name="text">
+          <string>R32014：预留</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QRadioButton" name="rdR507">
+         <property name="text">
+          <string>R507:拍照四</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QRadioButton" name="rdR32007">
+         <property name="text">
+          <string>R32007：吹气2</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="2">
+        <widget class="QRadioButton" name="rdR32015">
+         <property name="text">
+          <string>R32015：预留</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tabAboutMS">
+     <attribute name="title">
+      <string>页</string>
+     </attribute>
+     <widget class="QLabel" name="label_82">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>130</y>
+        <width>711</width>
+        <height>151</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>浙江脉思科技有限公司</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources>
+  <include location="PLCConnection.qrc"/>
+ </resources>
+ <connections/>
+</ui>
